@@ -1,0 +1,76 @@
+from fpdf import FPDF
+
+# Crea un PDF
+pdf = FPDF()
+pdf.add_page()
+pdf.set_auto_page_break(auto=True, margin=15)
+
+pdf.set_font("Arial", 'B', 16)
+pdf.cell(0, 10, "Nail Art Around the World & Theater – Worksheet", ln=True, align='C')
+pdf.ln(10)
+
+# Testo in inglese
+pdf.set_font("Arial", 'B', 12)
+pdf.cell(0, 10, "English Text", ln=True)
+pdf.set_font("Arial", '', 11)
+pdf.multi_cell(0, 8, """Nail art is part of costumes in many countries. In Japan, nails can have tiny designs like flowers or animals.
+In India, women use henna to decorate their hands and nails. In Africa, nails can have cultural symbols.
+In Europe, nail salons can add jewels and glitter to nails. In Brazil, artists can paint bright flowers on nails.
+In the theater, nails can be very big and colorful. They can look like masks, animals, or even the moon!
+Nail artists can use many colors and materials to make them special. These nails help tell a story on stage.""")
+
+# Traduzione italiana
+pdf.ln(5)
+pdf.set_font("Arial", 'B', 12)
+pdf.cell(0, 10, "Traduzione in Italiano", ln=True)
+pdf.set_font("Arial", '', 11)
+pdf.multi_cell(0, 8, """La nail art fa parte dei costumi in molti paesi. In Giappone, le unghie possono avere piccoli disegni come fiori o animali.
+In India, le donne usano l'henné per decorare mani e unghie. In Africa, le unghie possono avere simboli culturali.
+In Europa, i saloni possono aggiungere gioielli e brillantini. In Brasile, gli artisti dipingono fiori luminosi.
+Nel teatro, le unghie possono essere grandi e colorate. Possono sembrare maschere, animali o la luna.
+Gli artisti delle unghie usano tanti colori e materiali per renderle speciali. Aiutano a raccontare una storia sul palco.""")
+
+# Completamento
+pdf.ln(5)
+pdf.set_font("Arial", 'B', 12)
+pdf.cell(0, 10, "Fill in the Blanks", ln=True)
+pdf.set_font("Arial", '', 11)
+pdf.multi_cell(0, 8, """1. In Japan, nails can have _______ designs.
+2. In India, women use _______ to decorate their nails.
+3. In Africa, nails can have _______ symbols.
+4. In Europe, nail salons can add _______ and _______ to nails.
+5. In Brazil, artists can paint _______ on nails.
+6. In the theater, nails can be very _______ and _______.
+7. Nail artists can use many _______ and _______ to make them special.""")
+
+# Quiz
+pdf.ln(5)
+pdf.set_font("Arial", 'B', 12)
+pdf.cell(0, 10, "Reading Quiz", ln=True)
+pdf.set_font("Arial", '', 11)
+pdf.multi_cell(0, 8, """1. Where do women use henna?
+a) Japan  b) India  c) Brazil
+
+2. What do nail salons in Europe add?
+a) Flowers  b) Jewels and glitter  c) Symbols
+
+3. What do theater nails look like?
+a) Small  b) Big and colorful  c) Plain
+
+4. What do artists use?
+a) One color  b) Many colors and materials  c) Nothing
+
+5. Why are nails important in theater?
+a) To tell a story  b) Not important  c) Only decoration""")
+
+# Video link
+pdf.ln(5)
+pdf.set_font("Arial", 'B', 12)
+pdf.cell(0, 10, "Inspirational Video", ln=True)
+pdf.set_font("Arial", 'U', 11)
+pdf.set_text_color(0, 0, 255)
+pdf.cell(0, 10, "https://www.dailymotion.com/video/x8c4nu9", ln=True, link="https://www.dailymotion.com/video/x8c4nu9")
+
+# Salva
+pdf.output("Nail_Art_Worksheet.pdf")
+
